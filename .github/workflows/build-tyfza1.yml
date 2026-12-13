@@ -43,6 +43,16 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
+      - name: Apply LuCI patches (optional)
+        run: |
+          if [ -f ./feeds/rtl9617c/apply-luci-patches.sh ]; then
+            sh ./feeds/rtl9617c/apply-luci-patches.sh
+          else
+            echo "WARN: apply-luci-patches.sh not found; using luci-app-rtl9617c-status-temp from rtl9617c-toys feed"
+          fi
+          grep -q 'SoC temperature' ./feeds/rtl9617c_toys/luci-app-rtl9617c-status-temp/Makefile
+          echo "LuCI temperature package available"
+
       - name: Apply config
         run: |
           make defconfig

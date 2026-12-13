@@ -18,11 +18,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            build-essential binutils bzip2 diffutils flex gawk getopt grep install \
-            libc6-dev libz-dev make perl python3 python3-pip rsync subversion unzip \
+            build-essential binutils bzip2 diffutils flex gawk grep \
+            libc6-dev make perl python3 python3-pip rsync subversion unzip \
             which file libncurses-dev libssl-dev zlib1g-dev libgmp-dev libmpc-dev \
             libmpfr-dev libelf-dev libffi-dev libpython3-dev swig cmake ninja-build \
-            patch pkg-config qemu-utils cpio device-tree-compiler \
+            patch pkg-config qemu-utils cpio device-tree-compiler util-linux coreutils \
             clang-18 lld-18 llvm-18
           sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 100 || true
           sudo update-alternatives --install /usr/bin/ld.lld ld.lld /usr/bin/ld.lld-18 100 || true

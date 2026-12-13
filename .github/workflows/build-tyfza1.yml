@@ -57,7 +57,8 @@ jobs:
         run: |
           make defconfig
           echo "===== target / device ====="
-          grep -E 'CONFIG_TARGET_rtl9617c|CONFIG_TARGET_DEVICE.*tyfza1' .config || true
+          grep -E 'CONFIG_TARGET_rtl9617c|DEVICE_tianyi_tyfza1_2p5g' .config || true
+          grep -q '^CONFIG_TARGET_rtl9617c_generic_DEVICE_tianyi_tyfza1_2p5g=y$' .config || { echo "ERROR: TYFZA1 2.5G device not selected"; exit 1; }
 
       - name: Build (single thread for stability)
         run: |
